@@ -1,6 +1,3 @@
-from math import sqrt
-
-
 def process_input(filename):
     with open(filename, mode="r") as file:
         contents = [i.strip() for i in file.readlines()]
@@ -25,10 +22,6 @@ def get_points_list(grid):
             if row[j] == "#":
                 points.append((i, j))
     return points
-
-
-def find_dist(x1, y1, x2, y2):
-    return sqrt(((y2 - y1) ** 2) + ((x2 - x1) ** 2))
 
 
 # grid = process_input("input.txt")
