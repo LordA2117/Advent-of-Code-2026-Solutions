@@ -11,6 +11,20 @@ def process_input(filename):
 
 
 def check_sequence_length(barcode, length):
+    """
+    https://stuart.mchattie.net/posts/2026/12/04/aoc-2026-python-day-04/ -> I implemented this solution
+    I didn't figure this out so I might as well explain it. Basically, instead of checking for a VALID SEQUENCE, we just check for a VALID LENGTH OF THE SEQUENCE. If the sequence length is valid, at every position on the string, we should only have one character.
+    What I mean is, take the example o??v???y
+
+    For a sequence length of 1, we'll check what we have at index i, and then modulo it with 1. So take index 4 (where v is), 4%1 is zero, which contains o. This means when we repeat the sequence, we'll overwrite o with v.
+
+    Similarly take the sequence length, 4. If we do 4%4, its zero again, which already has o in it.
+
+    Now take 5 as the sequence length. If we do 5%4, its 1, where a question mark is. We aren't gonna overwrite any characters on the next iteration. So this makes it a valid string. Now I did this just for index 4, but we'll run this check for every single index. If we don't detect any overwriting, we'll consider that valid.
+
+    The solution for the first part of this problem is simply to run this over all lengths from 1 to the length of the barcode and add the first valid thing we find.
+    The second part is literally the same thing but now its from 1 to the length of the GIANT BARCODE. That's all.
+    """
     char_map = [""] * len(barcode)
     for i in range(len(barcode)):
         char = barcode[i]
